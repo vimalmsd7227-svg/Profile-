@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WOW — Fresh Vegetables & Delivery</title>
+  <meta name="description" content="WOW — Fresh, organic vegetables delivered fast. Subscribe, order, pay and get doorstep delivery from trusted local farms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#2d7a31;
+      --dark:#17201a;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.85);
+      --radius:14px;
+      --shadow: 0 6px 22px rgba(15,23,20,0.08);
+      --accent: #f6fdf7;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--dark);
+      background:linear-gradient(180deg,#fbfdf9 0%, #f3f6f3 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header / Nav */
+    header.site{
+      background:linear-gradient(90deg,var(--green), #25622a);
+      color:#fff;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      position:sticky;
+      top:0;
+      z-index:60;
+      box-shadow: 0 6px 18px rgba(15,23,20,0.08);
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+    .logo {
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,#fff0,#fff3);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.08);
+      font-weight:700;font-size:18px;color:#fff;border:2px solid rgba(255,255,255,0.12)
+    }
+    nav.primary{margin-left:auto;display:flex;gap:14px;align-items:center}
+    nav.primary a{color:rgba(255,255,255,0.95);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav.primary a:hover{background:rgba(255,255,255,0.06)}
+
+    /* layout */
+    .container{max-width:1120px;margin:28px auto;padding:0 20px}
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
+      background-image: linear-gradient(180deg, rgba(45,122,49,0.16), rgba(45,122,49,0.06));
+      border-radius:18px;padding:28px;
+    }
+    .hero-inner{display:flex;flex-direction:column;gap:18px}
+    .kicker{display:inline-block;background:var(--accent);border-radius:999px;padding:6px 12px;font-weight:700;color:var(--green);font-size:13px;}
+    .headline{font-size:32px;font-weight:700;margin:0;color:var(--dark)}
+    .lead{margin:0;color:var(--muted);max-width:62ch}
+    .hero-media{border-radius:12px;overflow:hidden;box-shadow:var(--shadow);min-height:220px;background:#e9efe8}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .service-title{margin:0;font-size:18px;font-weight:700}
+    .service-desc{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    /* forms */
+    form {display:flex;flex-direction:column;gap:10px}
+    label{font-size:13px;color:var(--dark);font-weight:600}
+    input[type="text"],input[type="email"],input[type="date"],input[type="tel"],select,textarea{
+      padding:12px;border-radius:8px;border:1px solid #e1e6e1;background:#fff;outline:none;font-size:14px;
+    }
+    textarea{min-height:100px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+    .btn {display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;background:var(--green);color:#fff;border:0;font-weight:700;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--green);border:1px solid #e8efe8}
+    .muted{color:var(--muted);font-size:13px}
+
+    /* footer */
+    footer.site{margin-top:36px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* utilities */
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;font-size:13px;border:1px solid #f0f5f0;color:var(--green)}
+    .small{font-size:13px;color:var(--muted)}
+    .linkish{color:var(--green);text-decoration:none;font-weight:700}
+
+    /* responsive */
+    @media(min-width:900px){
+      .hero{grid-template-columns:1fr 420px}
+      .headline{font-size:38px}
+      .hero-media{min-height:320px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site" role="banner">
+    <a class="brand" href="#home" aria-label="WOW home">
+      <div class="logo" aria-hidden="true">WOW</div>
+      <div>
+        <div style="font-weight:700">WOW Vegetables</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.92)">Fresh • Organic • Delivered</div>
+      </div>
+    </a>
+
+    <nav class="primary" role="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#order">Order</a>
+      <a href="#payments">Payments</a>
+      <a href="#complaints">Complaints</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container" id="main">
+    <!-- HOME -->
+    <section id="home" class="hero" aria-labelledby="home-heading">
+      <div class="hero-inner">
+        <span class="kicker">Local • Organic • Seasonal</span>
+        <h1 id="home-heading" class="headline">Fresh vegetables delivered to your doorstep — fast and reliably.</h1>
+        <p class="lead">We partner with local farmers to bring you farm-fresh produce, seasonal boxes, and subscription plans. Choose single orders or a recurring subscription and get wholesome produce — no compromises.</p>
+
+        <div class="grid-3" aria-hidden="false">
+          <div class="card">
+            <h3 class="service-title">Handpicked Quality</h3>
+            <p class="service-desc">Our team selects only the best produce from partner farms, ensuring freshness and taste.</p>
+          </div>
+          <div class="card">
+            <h3 class="service-title">Flexible Delivery</h3>
+            <p class="service-desc">Choose same-day, next-day or scheduled weekly deliveries.</p>
+          </div>
+          <div class="card">
+            <h3 class="service-title">Subscription Plans</h3>
+            <p class="service-desc">Weekly or monthly veggie boxes tailored to your family size.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- hero image (sourced from Unsplash; you asked for a Google image url — this image is hotlink-friendly from Unsplash) -->
+      <div class="hero-media" aria-hidden="true">
+        <img alt="Fresh vegetables - basket of produce" style="width:100%;height:100%;object-fit:cover;display:block" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1350&q=80">
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="margin-top:28px">
+      <div style="display:flex;gap:18px;align-items:center;justify-content:space-between">
+        <h2 style="margin:0">Our Services</h2>
+        <span class="pill">Trusted local farms</span>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card">
+          <h3 class="service-title">A la carte Ordering</h3>
+          <p class="service-desc">Pick precisely what you want — from spinach to seasonal roots.</p>
+        </div>
+        <div class="card">
+          <h3 class="service-title">Veggie Boxes</h3>
+          <p class="service-desc">Small, medium, or family-sized curated boxes for convenience.</p>
+        </div>
+        <div class="card">
+          <h3 class="service-title">Subscriptions</h3>
+          <p class="service-desc">Customize frequency, plan size, and add-ons (eggs, herbs, dairy).</p>
+        </div>
+        <div class="card">
+          <h3 class="service-title">Corporate & Events</h3>
+          <p class="service-desc">Bulk produce and event produce supply with consistent quality.</p>
+        </div>
+        <div class="card">
+          <h3 class="service-title">Cold-chain Delivery</h3>
+          <p class="service-desc">Temperature-controlled transportation where needed for delicate items.</p>
+        </div>
+        <div class="card">
+          <h3 class="service-title">Return & Quality Promise</h3>
+          <p class="service-desc">If produce arrives damaged, we’ll replace or credit you — no fuss.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order" style="margin-top:28px">
+      <h2>Place an Order</h2>
+      <p class="muted">Fill the form below to place a single order or subscribe. Orders are processed same-day if placed before cutoff.</p>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:18px;margin-top:12px">
+        <div class="card">
+          <form id="orderForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <!-- Web3Forms hidden fields -->
+            <input type="hidden" name="access_key" value="21e565b6-13f9-4581-b234-3ae81fb158f1" />
+            <input type="hidden" name="subject" value="New order from WOW website" />
+            <input type="hidden" name="redirect" value="" />
+
+            <div class="row">
+              <div class="col">
+                <label for="o_name">Full name</label>
+                <input id="o_name" name="name" type="text" placeholder="Your full name" required />
+              </div>
+              <div class="col">
+                <label for="o_phone">Phone</label>
+                <input id="o_phone" name="phone" type="tel" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+
+            <label for="o_email">Email</label>
+            <input id="o_email" name="email" type="email" placeholder="you@example.com" required />
+
+            <label for="o_items">Items (example: 1kg spinach, 500g carrots)</label>
+            <textarea id="o_items" name="items" placeholder="List items and quantities" required></textarea>
+
+            <div class="row">
+              <div class="col">
+                <label for="o_date">Preferred delivery date</label>
+                <input id="o_date" name="delivery_date" type="date" />
+              </div>
+              <div class="col">
+                <label for="o_slot">Delivery slot</label>
+                <select id="o_slot" name="delivery_slot">
+                  <option>Any time</option>
+                  <option>8:00 - 10:30</option>
+                  <option>11:00 - 14:00</option>
+                  <option>15:00 - 18:00</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="o_addr">Delivery address</label>
+            <textarea id="o_addr" name="address" placeholder="House / Street / Landmark" required></textarea>
+
+            <label for="o_payment">Payment method</label>
+            <select id="o_payment" name="payment_method">
+              <option>Cash on Delivery</option>
+              <option>UPI / Bank Transfer</option>
+              <option>Card (Pay on Delivery)</option>
+            </select>
+
+            <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+              <button class="btn" type="submit">Submit Order</button>
+              <button class="btn secondary" type="button" onclick="fillSampleOrder()">Sample</button>
+            </div>
+
+            <p class="small" style="margin-top:10px">We will confirm your order and send payment instructions (if offline). For online payments, see <a class="linkish" href="#payments">Payments</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="payments" style="margin-top:28px">
+      <h2>Payments</h2>
+      <p class="muted">We accept Cash on Delivery, UPI, bank transfer and major cards. Below is a simple client-side helper to prepare payment info. (Important: This page does not process payments; integrate Stripe / Razorpay on your server for live card handling.)</p>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px">
+        <div class="card">
+          <h3 style="margin-top:0">Quick Payment Helper</h3>
+          <form id="payForm" onsubmit="return handleDemoPayment(event)">
+            <label for="p_name">Name on order</label>
+            <input id="p_name" type="text" placeholder="Name used for order" required />
+
+            <label for="p_amount">Amount (INR)</label>
+            <input id="p_amount" type="text" inputmode="numeric" placeholder="e.g. 450" required />
+
+            <label for="p_method">Select method</label>
+            <select id="p_method">
+              <option>UPI</option>
+              <option>Bank Transfer</option>
+              <option>Card (requires server)</option>
+            </select>
+
+            <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+              <button class="btn" type="submit">Generate Instructions</button>
+              <button class="btn secondary" type="button" onclick="copyPaymentInfo()">Copy Info</button>
+            </div>
+          </form>
+
+          <div id="paymentInstructions" style="margin-top:12px;display:none">
+            <h4 style="margin:0">Payment Instructions</h4>
+            <div id="paymentBox" style="margin-top:8px;padding:12px;background:#fbfdf8;border-radius:10px;border:1px solid #eef6ec"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section id="complaints" style="margin-top:28px">
+      <h2>Complaints & Feedback</h2>
+      <p class="muted">We want every delivery to be perfect. If something's wrong, tell us and we’ll make it right.</p>
+
+      <div class="card" style="margin-top:12px">
+        <form id="complaintForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="21e565b6-13f9-4581-b234-3ae81fb158f1" />
+          <input type="hidden" name="subject" value="Customer complaint / feedback" />
+
+          <label for="c_name">Your name</label>
+          <input id="c_name" name="name" type="text" required />
+
+          <label for="c_email">Email</label>
+          <input id="c_email" name="email" type="email" required />
+
+          <label for="c_order">Order reference (if any)</label>
+          <input id="c_order" name="order_ref" type="text" placeholder="Order #12345" />
+
+          <label for="c_message">Describe the issue</label>
+          <textarea id="c_message" name="message" required placeholder="What went wrong? Attach a photo link if available."></textarea>
+
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <button class="btn" type="submit">Send Complaint</button>
+            <button type="button" class="btn secondary" onclick="document.getElementById('complaintForm').reset()">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:28px">
+      <h2>About WOW</h2>
+      <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <p>WOW is a vegetable delivery company focused on freshness, sustainability and supporting local farmers. We source seasonal produce, minimize packaging waste, and deliver with care. Our mission is to make healthy eating simple and affordable.</p>
+
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Direct farm partnerships</li>
+            <li>Quality & freshness guarantee</li>
+            <li>Flexible plans for households</li>
+            <li>Easy returns & credits for damaged produce</li>
+          </ul>
+        </div>
+
+        <div style="width:260px">
+          <img alt="Farm produce crates" style="width:100%;border-radius:10px;display:block" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=60">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact Us</h2>
+      <p class="muted">Questions? Partnership requests? Leave us a message and we’ll reply within one business day.</p>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:18px;margin-top:12px">
+        <div class="card">
+          <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="21e565b6-13f9-4581-b234-3ae81fb158f1" />
+            <input type="hidden" name="subject" value="Contact form enquiry - WOW website" />
+
+            <label for="ct_name">Name</label>
+            <input id="ct_name" name="name" type="text" required />
+
+            <label for="ct_email">Email</label>
+            <input id="ct_email" name="email" type="email" required />
+
+            <label for="ct_message">Message</label>
+            <textarea id="ct_message" name="message" required></textarea>
+
+            <div style="display:flex;gap:10px;margin-top:10px">
+              <button class="btn" type="submit">Send Message</button>
+              <button class="btn secondary" type="button" onclick="document.getElementById('contactForm').reset()">Reset</button>
+            </div>
+          </form>
+
+          <div style="margin-top:12px" class="small">
+            <strong>Support:</strong> support@wowvegetables.example • <strong>Phone:</strong> +91 98765 43210
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- small FAQ / How it works -->
+    <section style="margin-top:28px">
+      <h2>How it works</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+        <div class="card">
+          <strong>1. Choose</strong>
+          <p class="muted" style="margin:6px 0 0">Choose items or a subscription box.</p>
+        </div>
+        <div class="card">
+          <strong>2. We pack</strong>
+          <p class="muted" style="margin:6px 0 0">Our team picks and packs immediately after ordering.</p>
+        </div>
+        <div class="card">
+          <strong>3. Delivery</strong>
+          <p class="muted" style="margin:6px 0 0">Delivered on your chosen slot, fresh and ready.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site" role="contentinfo">
+      <div style="max-width:1120px;margin:0 auto;padding:0 20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+          <div>© <strong>2025 WOW Vegetables & Delivery</strong>. All rights reserved.</div>
+          <div class="small">Made with care • <a class="linkish" href="#contact">Contact</a> • <a class="linkish" href="#complaints">Complaints</a></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Minimal JS for UX -->
+  <script>
+    // sample-fill helper for order form
+    function fillSampleOrder(){
+      document.getElementById('o_name').value = 'Priya Sharma';
+      document.getElementById('o_phone').value = '+91 98765 43210';
+      document.getElementById('o_email').value = 'priya@example.com';
+      document.getElementById('o_items').value = '1kg spinach, 500g carrots, 1kg tomatoes';
+      document.getElementById('o_addr').value = 'Flat 12B, Green Apartments, MG Road, Bangalore';
+      document.getElementById('o_slot').value = '11:00 - 14:00';
+    }
+
+    // Demo client payment helper (does not process real payments)
+    function handleDemoPayment(e){
+      e.preventDefault();
+      const name = document.getElementById('p_name').value.trim();
+      const amount = document.getElementById('p_amount').value.trim();
+      const method = document.getElementById('p_method').value;
+      if(!name || !amount || isNaN(Number(amount))){
+        alert('Please enter a valid name and numeric amount.');
+        return false;
+      }
+      const box = document.getElementById('paymentBox');
+      l
